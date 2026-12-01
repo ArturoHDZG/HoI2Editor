@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -617,13 +617,31 @@ namespace HoI2Editor.Forms
             {
                 if (techListBox.Items[e.Index] is TechLabel)
                 {
-                    e.Graphics.FillRectangle(Brushes.AliceBlue,
-                        new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    if (UiTheme.IsDarkMode)
+                    {
+                        using Brush labelBg = new SolidBrush(Color.FromArgb(38, 55, 75));
+                        e.Graphics.FillRectangle(labelBg,
+                            new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    }
+                    else
+                    {
+                        e.Graphics.FillRectangle(Brushes.AliceBlue,
+                            new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    }
                 }
                 else if (techListBox.Items[e.Index] is TechEvent)
                 {
-                    e.Graphics.FillRectangle(Brushes.Honeydew,
-                        new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    if (UiTheme.IsDarkMode)
+                    {
+                        using Brush eventBg = new SolidBrush(Color.FromArgb(35, 60, 45));
+                        e.Graphics.FillRectangle(eventBg,
+                            new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    }
+                    else
+                    {
+                        e.Graphics.FillRectangle(Brushes.Honeydew,
+                            new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+                    }
                 }
             }
 
@@ -2373,7 +2391,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = andTechComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -2412,7 +2430,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = orTechComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -3530,7 +3548,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 e.Graphics.DrawString(
                     componentSpecialityComboBox.Items[e.Index].ToString(), e.Font, brush,
@@ -4305,7 +4323,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = commandTypeComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -4339,7 +4357,7 @@ namespace HoI2Editor.Forms
                 Command command = item.Effects[effectListView.SelectedIndices[0]];
                 Brush brush = command.IsDirty(CommandItemId.Which)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
                 string s = ObjectHelper.ToString(commandWhichComboBox.Items[e.Index]);
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -4372,7 +4390,7 @@ namespace HoI2Editor.Forms
                 Command command = item.Effects[effectListView.SelectedIndices[0]];
                 Brush brush = command.IsDirty(CommandItemId.Value)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
                 string s = ObjectHelper.ToString(commandValueComboBox.Items[e.Index]);
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -4405,7 +4423,7 @@ namespace HoI2Editor.Forms
                 Command command = item.Effects[effectListView.SelectedIndices[0]];
                 Brush brush = command.IsDirty(CommandItemId.When)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
                 string s = ObjectHelper.ToString(commandWhenComboBox.Items[e.Index]);
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -4438,7 +4456,7 @@ namespace HoI2Editor.Forms
                 Command command = item.Effects[effectListView.SelectedIndices[0]];
                 Brush brush = command.IsDirty(CommandItemId.Where)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
                 string s = ObjectHelper.ToString(commandWhereComboBox.Items[e.Index]);
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -5963,7 +5981,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = eventTechComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

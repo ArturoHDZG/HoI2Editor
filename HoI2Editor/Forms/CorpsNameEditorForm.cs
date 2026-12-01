@@ -308,7 +308,7 @@ namespace HoI2Editor.Forms
                 Branch branch = (Branch) (e.Index + 1);
                 brush = CorpsNames.IsDirty(branch)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
@@ -395,7 +395,7 @@ namespace HoI2Editor.Forms
                 Country country = Countries.Tags[e.Index];
                 brush = CorpsNames.IsDirty(branch, country)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {

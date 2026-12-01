@@ -1501,7 +1501,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = continentComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1539,7 +1539,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = regionComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1577,7 +1577,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = areaComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1615,7 +1615,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = climateComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1653,7 +1653,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = terrainComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1692,7 +1692,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = portSeaZoneComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

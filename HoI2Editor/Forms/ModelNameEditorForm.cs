@@ -295,7 +295,7 @@ namespace HoI2Editor.Forms
                 Country country = Countries.Tags[e.Index];
                 brush = Units.IsDirtyModelName(country)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
@@ -398,7 +398,7 @@ namespace HoI2Editor.Forms
                 UnitType type = Units.UnitTypes[e.Index];
                 brush = Units.IsDirtyModelName(country, type)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {

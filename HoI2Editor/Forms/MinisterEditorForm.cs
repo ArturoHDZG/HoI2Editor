@@ -1233,7 +1233,7 @@ namespace HoI2Editor.Forms
             {
                 // 変更ありの項目は文字色を変更する
                 Country country = Countries.Tags[e.Index];
-                brush = Ministers.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(SystemColors.WindowText);
+                brush = Ministers.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
@@ -1625,7 +1625,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = countryComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1663,7 +1663,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = positionComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1706,7 +1706,7 @@ namespace HoI2Editor.Forms
                     }
                     else
                     {
-                        brush = new SolidBrush(SystemColors.WindowText);
+                        brush = new SolidBrush(UiTheme.TextColor);
                     }
                 }
                 else
@@ -1719,7 +1719,7 @@ namespace HoI2Editor.Forms
                     }
                     else
                     {
-                        brush = new SolidBrush(SystemColors.WindowText);
+                        brush = new SolidBrush(UiTheme.TextColor);
                     }
                 }
                 string s = personalityComboBox.Items[e.Index].ToString();
@@ -1758,7 +1758,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = ideologyComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1796,7 +1796,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = loyaltyComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

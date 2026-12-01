@@ -1185,7 +1185,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = comboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

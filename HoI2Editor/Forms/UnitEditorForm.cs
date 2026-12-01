@@ -1686,7 +1686,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = branchComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1727,7 +1727,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = realUnitTypeComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1768,7 +1768,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = spriteTypeComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1810,7 +1810,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = transmuteComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -1851,7 +1851,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = maxSpeedStepComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -2879,12 +2879,12 @@ namespace HoI2Editor.Forms
                     }
                     else
                     {
-                        brush = new SolidBrush(SystemColors.WindowText);
+                        brush = new SolidBrush(UiTheme.TextColor);
                     }
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 e.Graphics.DrawString(u.ToString(), e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -5400,7 +5400,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = autoUpgradeClassComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -5450,7 +5450,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = autoUpgradeModelComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -7187,7 +7187,7 @@ namespace HoI2Editor.Forms
             }
             else
             {
-                brush = new SolidBrush(SystemColors.WindowText);
+                brush = new SolidBrush(UiTheme.TextColor);
             }
             string s = resourceComboBox.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

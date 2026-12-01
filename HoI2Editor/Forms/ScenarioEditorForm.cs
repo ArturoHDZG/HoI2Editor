@@ -6160,7 +6160,7 @@ namespace HoI2Editor.Forms
             Country sel = (Country) _controller.GetListItemValue(itemId, e.Index);
             Brush brush = (val == sel) && _controller.IsItemDirty(itemId, treaty)
                 ? new SolidBrush(Color.Red)
-                : new SolidBrush(SystemColors.WindowText);
+                : new SolidBrush(UiTheme.TextColor);
             string s = control.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
             brush.Dispose();
@@ -7105,7 +7105,7 @@ namespace HoI2Editor.Forms
                 Brush brush = (val != null) && ((Country) val == (Country) sel) &&
                               _controller.IsItemDirty(itemId, settings)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
                 string s = control.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
                 brush.Dispose();
@@ -7799,7 +7799,7 @@ namespace HoI2Editor.Forms
             Brush brush = (val != null) && (sel != null) && ((int) val == (int) sel) &&
                           _controller.IsItemDirty(itemId, settings)
                 ? new SolidBrush(Color.Red)
-                : new SolidBrush(SystemColors.WindowText);
+                : new SolidBrush(UiTheme.TextColor);
             string s = control.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
             brush.Dispose();
@@ -10836,7 +10836,7 @@ namespace HoI2Editor.Forms
             object sel = _controller.GetListItemValue(itemId, e.Index, unit);
             Brush brush = ((int) val == (int) sel) && _controller.IsItemDirty(itemId, unit)
                 ? new SolidBrush(Color.Red)
-                : new SolidBrush(SystemColors.WindowText);
+                : new SolidBrush(UiTheme.TextColor);
             string s = control.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
             brush.Dispose();
@@ -11114,7 +11114,7 @@ namespace HoI2Editor.Forms
             object sel = _controller.GetListItemValue(itemId, e.Index, division);
             Brush brush = ((int) val == (int) sel) && _controller.IsItemDirty(itemId, division)
                 ? new SolidBrush(Color.Red)
-                : new SolidBrush(SystemColors.WindowText);
+                : new SolidBrush(UiTheme.TextColor);
             string s = control.Items[e.Index].ToString();
             e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
             brush.Dispose();

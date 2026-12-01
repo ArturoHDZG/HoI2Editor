@@ -1731,7 +1731,7 @@ namespace HoI2Editor.Forms
             {
                 // 変更ありの項目は文字色を変更する
                 Country country = Countries.Tags[e.Index];
-                brush = Leaders.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(SystemColors.WindowText);
+                brush = Leaders.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
@@ -2206,7 +2206,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = countryComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -2244,7 +2244,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = branchComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);
@@ -2282,7 +2282,7 @@ namespace HoI2Editor.Forms
                 }
                 else
                 {
-                    brush = new SolidBrush(SystemColors.WindowText);
+                    brush = new SolidBrush(UiTheme.TextColor);
                 }
                 string s = idealRankComboBox.Items[e.Index].ToString();
                 e.Graphics.DrawString(s, e.Font, brush, e.Bounds);

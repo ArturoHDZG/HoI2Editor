@@ -296,7 +296,7 @@ namespace HoI2Editor.Forms
                 Country country = Countries.Tags[e.Index];
                 brush = RandomLeaders.IsDirty(country)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {

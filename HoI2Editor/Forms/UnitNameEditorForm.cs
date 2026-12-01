@@ -321,7 +321,7 @@ namespace HoI2Editor.Forms
             {
                 // 変更ありの項目は文字色を変更する
                 Country country = Countries.Tags[e.Index];
-                brush = UnitNames.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(SystemColors.WindowText);
+                brush = UnitNames.IsDirty(country) ? new SolidBrush(Color.Red) : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
@@ -421,7 +421,7 @@ namespace HoI2Editor.Forms
                 UnitNameType type = UnitNames.Types[e.Index];
                 brush = UnitNames.IsDirty(country, type)
                     ? new SolidBrush(Color.Red)
-                    : new SolidBrush(SystemColors.WindowText);
+                    : new SolidBrush(UiTheme.TextColor);
             }
             else
             {
