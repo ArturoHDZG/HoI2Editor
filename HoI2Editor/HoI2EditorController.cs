@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
@@ -424,6 +424,7 @@ namespace HoI2Editor
         public static void LaunchMainForm()
         {
             _mainForm = new MainForm();
+            UiTheme.Apply(_mainForm);
             Application.Run(_mainForm);
         }
 
@@ -435,6 +436,7 @@ namespace HoI2Editor
             if (_leaderEditorForm == null)
             {
                 _leaderEditorForm = new LeaderEditorForm();
+                UiTheme.Apply(_leaderEditorForm);
                 _leaderEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -453,6 +455,7 @@ namespace HoI2Editor
             if (_ministerEditorForm == null)
             {
                 _ministerEditorForm = new MinisterEditorForm();
+                UiTheme.Apply(_ministerEditorForm);
                 _ministerEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -471,6 +474,7 @@ namespace HoI2Editor
             if (_teamEditorForm == null)
             {
                 _teamEditorForm = new TeamEditorForm();
+                UiTheme.Apply(_teamEditorForm);
                 _teamEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -489,6 +493,7 @@ namespace HoI2Editor
             if (_provinceEditorForm == null)
             {
                 _provinceEditorForm = new ProvinceEditorForm();
+                UiTheme.Apply(_provinceEditorForm);
                 _provinceEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -507,6 +512,7 @@ namespace HoI2Editor
             if (_techEditorForm == null)
             {
                 _techEditorForm = new TechEditorForm();
+                UiTheme.Apply(_techEditorForm);
                 _techEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -525,6 +531,7 @@ namespace HoI2Editor
             if (_unitEditorForm == null)
             {
                 _unitEditorForm = new UnitEditorForm();
+                UiTheme.Apply(_unitEditorForm);
                 _unitEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -543,6 +550,7 @@ namespace HoI2Editor
             if (_miscEditorForm == null)
             {
                 _miscEditorForm = new MiscEditorForm();
+                UiTheme.Apply(_miscEditorForm);
                 _miscEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -561,6 +569,7 @@ namespace HoI2Editor
             if (_corpsNameEditorForm == null)
             {
                 _corpsNameEditorForm = new CorpsNameEditorForm();
+                UiTheme.Apply(_corpsNameEditorForm);
                 _corpsNameEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -579,6 +588,7 @@ namespace HoI2Editor
             if (_unitNameEditorForm == null)
             {
                 _unitNameEditorForm = new UnitNameEditorForm();
+                UiTheme.Apply(_unitNameEditorForm);
                 _unitNameEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -597,6 +607,7 @@ namespace HoI2Editor
             if (_modelNameEditorForm == null)
             {
                 _modelNameEditorForm = new ModelNameEditorForm();
+                UiTheme.Apply(_modelNameEditorForm);
                 _modelNameEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -615,6 +626,7 @@ namespace HoI2Editor
             if (_randomLeaderEditorForm == null)
             {
                 _randomLeaderEditorForm = new RandomLeaderEditorForm();
+                UiTheme.Apply(_randomLeaderEditorForm);
                 _randomLeaderEditorForm.Show();
 
                 OnEditorStatusUpdate();
@@ -633,6 +645,7 @@ namespace HoI2Editor
             if (_researchViewerForm == null)
             {
                 _researchViewerForm = new ResearchViewerForm();
+                UiTheme.Apply(_researchViewerForm);
                 _researchViewerForm.Show();
 
                 OnEditorStatusUpdate();
@@ -651,6 +664,7 @@ namespace HoI2Editor
             if (_scenarioEditorForm == null)
             {
                 _scenarioEditorForm = new ScenarioEditorForm();
+                UiTheme.Apply(_scenarioEditorForm);
                 _scenarioEditorForm.Show();
 
                 OnEditorStatusUpdate();

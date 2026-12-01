@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using HoI2Editor.Models;
@@ -20,6 +21,8 @@ namespace HoI2Editor
         {
             try
             {
+                Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
                 Application.ThreadException += OnThreadException;
                 Thread.GetDomain().UnhandledException += OnUnhandledException;
 
@@ -30,6 +33,7 @@ namespace HoI2Editor
                 Log.Error("[{0}]", DateTime.Now);
                 Log.Error(HoI2EditorController.Version);
 
+                Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 

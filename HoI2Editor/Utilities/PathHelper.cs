@@ -1,7 +1,5 @@
-﻿using System.IO;
+using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
 
 namespace HoI2Editor.Utilities
 {
@@ -10,11 +8,6 @@ namespace HoI2Editor.Utilities
     /// </summary>
     public static class PathHelper
     {
-        /// <summary>
-        ///     パス名の最大サイズ
-        /// </summary>
-        private const int MaxPath = 260;
-
         /// <summary>
         ///     パスの区切り文字
         /// </summary>
@@ -28,6 +21,11 @@ namespace HoI2Editor.Utilities
         /// <returns>相対パス名</returns>
         public static string GetRelativePathName(string pathName, string baseDirName)
         {
+            if (string.IsNullOrEmpty(pathName) || string.IsNullOrEmpty(baseDirName))
+            {
+                return "";
+            }
+
             string[] targets = pathName.Split(PathSeparator);
             string[] bases = baseDirName.Split(PathSeparator);
             if ((bases.Length == 0) || (targets.Length < bases.Length))
@@ -39,35 +37,8 @@ namespace HoI2Editor.Utilities
                 return "";
             }
 
-            StringBuilder sb = new StringBuilder(MaxPath);
-            bool result = NativeMethods.PathRelativePathTo(sb, baseDirName, FileAttributes.Directory, pathName,
-                FileAttributes.Normal);
-            if (!result)
-            {
-                return "";
-            }
-            string s = sb.ToString(2, sb.Length - 2);
-            s = s.Replace('\\', '/');
-            return s;
-        }
-
-        /// <summary>
-        ///     P/Invokeメソッド定義用クラス
-        /// </summary>
-        private static class NativeMethods
-        {
-            /// <summary>
-            ///     PathRelativePathTo Win32API
-            /// </summary>
-            /// <param name="pszPath"></param>
-            /// <param name="pszFrom"></param>
-            /// <param name="dwAttrFrom"></param>
-            /// <param name="pszTo"></param>
-            /// <param name="dwAttrTo"></param>
-            /// <returns></returns>
-            [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
-            public static extern bool PathRelativePathTo(StringBuilder pszPath, string pszFrom,
-                FileAttributes dwAttrFrom, string pszTo, FileAttributes dwAttrTo);
+            string relative = Path.GetRelativePath(baseDirName, pathName);
+            return relative.Replace('\\', '/');
         }
     }
 }

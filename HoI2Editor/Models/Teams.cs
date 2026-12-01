@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -416,7 +416,7 @@ namespace HoI2Editor.Models
             Log.Verbose("[Team] Load: {0}", Path.GetFileName(fileName));
 
             List<string> list = new List<string>();
-            using (StreamReader reader = new StreamReader(fileName))
+            using (StreamReader reader = new StreamReader(fileName, System.Text.Encoding.GetEncoding(Game.CodePage)))
             {
                 while (!reader.EndOfStream)
                 {

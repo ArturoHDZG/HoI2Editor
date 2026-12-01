@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
@@ -50,7 +50,7 @@ namespace HoI2Editor.Forms
             mapLoadCheckBox.Checked = Maps.ForbidLoad;
 
             // 初期状態のゲームフォルダ名を設定する
-            if (!string.IsNullOrEmpty(Game.FolderName))
+            if (!string.IsNullOrEmpty(Game.FolderName) && Directory.Exists(Game.FolderName))
             {
                 gameFolderTextBox.Text = HoI2EditorController.Settings.Main.GameFolder;
                 Log.Error("Game Folder: {0}", HoI2EditorController.Settings.Main.GameFolder);

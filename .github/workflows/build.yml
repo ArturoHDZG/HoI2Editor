@@ -1,0 +1,35 @@
+name: Build HoI2Editor (Windows)
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore HoI2Editor.sln
+
+      - name: Build Release
+        run: dotnet build HoI2Editor.sln --configuration Release --no-restore
+
+      - name: Publish single-file executable (win-x64)
+        run: dotnet publish HoI2Editor/HoI2Editor.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish/win-x64
+
+      - name: Upload HoI2Editor artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoI2Editor-win-x64
+          path: publish/win-x64/HoI2Editor.exe

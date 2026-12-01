@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -1042,8 +1043,16 @@ namespace HoI2Editor.Models
                     l = BinaryScan(data, pattern, 0, (uint) size);
                     if (l.Count == 0)
                     {
-                        // バージョン取得不可の場合固定で1.02とする
-                        Version = 102;
+                        // Fallback to PE FileVersionInfo or default to 1.05
+                        FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(_exeFileName);
+                        if (fvi.FileMajorPart > 0)
+                        {
+                            Version = fvi.FileMajorPart * 100 + fvi.FileMinorPart;
+                        }
+                        else
+                        {
+                            Version = 105;
+                        }
                         return;
                     }
                     offset = l[0] + (uint) pattern.Length;

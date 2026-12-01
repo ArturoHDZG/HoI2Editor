@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -317,7 +317,7 @@ namespace HoI2Editor.Models
         private static void LoadColorScales()
         {
             string fileName = Game.GetReadFileName(Game.GetMapFolderName(), Game.ColorScalesFileName);
-            using (StreamReader reader = new StreamReader(fileName))
+            using (StreamReader reader = new StreamReader(fileName, System.Text.Encoding.GetEncoding(Game.CodePage)))
             {
                 ColorScales = new Dictionary<string, Color[]>();
                 while (!reader.EndOfStream)
