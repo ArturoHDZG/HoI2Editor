@@ -20,6 +20,8 @@ namespace HoI2Editor.Utilities
         private static readonly ConditionalWeakTable<TabControl, DarkTabControlPainter> HookedTabControls = new();
         private static readonly ConditionalWeakTable<ListView, object> HookedListViews = new();
         private static readonly ConditionalWeakTable<Button, object> HookedButtons = new();
+        private static readonly ConditionalWeakTable<Label, object> HookedLabels = new();
+        private static readonly ConditionalWeakTable<Control, DarkChromePainter> HookedChromeControls = new();
 
         /// <summary>
         ///     Whether Dark Mode is enabled.
@@ -36,18 +38,18 @@ namespace HoI2Editor.Utilities
         private static readonly Color LightText = Color.FromArgb(27, 27, 27);
         private static readonly Color LightMutedText = Color.FromArgb(92, 92, 92);
 
-        // Dark palette (Modern Dark)
-        private static readonly Color DarkWindowBg = Color.FromArgb(30, 30, 30);
-        private static readonly Color DarkSurfaceBg = Color.FromArgb(24, 24, 24);
-        private static readonly Color DarkGroupBg = Color.FromArgb(37, 37, 38);
-        private static readonly Color DarkButtonBg = Color.FromArgb(54, 54, 58);
-        private static readonly Color DarkButtonDisabledBg = Color.FromArgb(40, 40, 43);
-        private static readonly Color DarkButtonHover = Color.FromArgb(68, 68, 74);
-        private static readonly Color DarkBorder = Color.FromArgb(67, 67, 70);
-        private static readonly Color DarkText = Color.FromArgb(238, 238, 238);
-        private static readonly Color DarkMutedText = Color.FromArgb(135, 135, 140);
+        // Dark palette (Soft, low-glare Modern Dark)
+        private static readonly Color DarkWindowBg = Color.FromArgb(30, 30, 32);
+        private static readonly Color DarkSurfaceBg = Color.FromArgb(24, 24, 26);
+        private static readonly Color DarkGroupBg = Color.FromArgb(37, 37, 40);
+        private static readonly Color DarkButtonBg = Color.FromArgb(52, 52, 56);
+        private static readonly Color DarkButtonDisabledBg = Color.FromArgb(32, 32, 35);
+        private static readonly Color DarkButtonHover = Color.FromArgb(66, 66, 72);
+        private static readonly Color DarkBorder = Color.FromArgb(58, 58, 62);
+        private static readonly Color DarkText = Color.FromArgb(204, 208, 214);
+        private static readonly Color DarkMutedText = Color.FromArgb(128, 132, 138);
         private static readonly Color DarkSelectionBg = Color.FromArgb(38, 79, 120);
-        private static readonly Color DarkDirtyRed = Color.FromArgb(255, 110, 110);
+        private static readonly Color DarkDirtyRed = Color.FromArgb(235, 110, 110);
 
         private static readonly Color AccentColor = Color.FromArgb(0, 120, 212);
 
@@ -170,6 +172,7 @@ namespace HoI2Editor.Utilities
                     tb.ForeColor = MapForeColor(tb.ForeColor, dark);
                     HookForeColorInterceptor(tb);
                     ApplyWinTheme(tb, dark ? "DarkMode_Explorer" : "Explorer");
+                    AttachChromePainter(tb, dark);
                     break;
 
                 case ComboBox cb:
@@ -192,6 +195,7 @@ namespace HoI2Editor.Utilities
                     lb.ForeColor = MapForeColor(lb.ForeColor, dark);
                     HookForeColorInterceptor(lb);
                     ApplyWinTheme(lb, dark ? "DarkMode_Explorer" : "Explorer");
+                    AttachChromePainter(lb, dark);
                     int minListHeight = lb.Font.Height + 4;
                     if (lb.ItemHeight < minListHeight)
                     {
@@ -200,16 +204,18 @@ namespace HoI2Editor.Utilities
                     break;
 
                 case ListView lv:
-                    lv.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
+                    lv.BackColor = dark ? (lv.Enabled ? DarkSurfaceBg : DarkButtonDisabledBg) : LightSurfaceBg;
                     lv.ForeColor = dark ? DarkText : LightText;
                     ApplyWinTheme(lv, dark ? "DarkMode_ItemsView" : "Explorer");
                     StyleListView(lv, dark);
+                    AttachChromePainter(lv, dark);
                     break;
 
                 case TreeView tv:
                     tv.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     tv.ForeColor = dark ? DarkText : LightText;
                     ApplyWinTheme(tv, dark ? "DarkMode_Explorer" : "Explorer");
+                    AttachChromePainter(tv, dark);
                     break;
 
                 case DataGridView dgv:
@@ -242,6 +248,7 @@ namespace HoI2Editor.Utilities
                     if (lbl.BackColor != Color.Transparent)
                     {
                         lbl.ForeColor = dark ? DarkText : LightText;
+                        HookLabelDisabledPainter(lbl);
                     }
                     break;
 
@@ -257,6 +264,7 @@ namespace HoI2Editor.Utilities
                     nud.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     nud.ForeColor = MapForeColor(nud.ForeColor, dark);
                     HookForeColorInterceptor(nud);
+                    AttachChromePainter(nud, dark);
                     foreach (Control child in nud.Controls)
                     {
                         child.BackColor = nud.BackColor;
@@ -270,6 +278,7 @@ namespace HoI2Editor.Utilities
                     rtb.ForeColor = MapForeColor(rtb.ForeColor, dark);
                     HookForeColorInterceptor(rtb);
                     ApplyWinTheme(rtb, dark ? "DarkMode_Explorer" : "Explorer");
+                    AttachChromePainter(rtb, dark);
                     break;
 
                 case StatusStrip ss:
@@ -339,6 +348,40 @@ namespace HoI2Editor.Utilities
             };
         }
 
+        private static void HookLabelDisabledPainter(Label lbl)
+        {
+            if (HookedLabels.TryGetValue(lbl, out _))
+            {
+                return;
+            }
+            HookedLabels.Add(lbl, new object());
+            lbl.EnabledChanged += (_, _) =>
+            {
+                if (IsDarkMode)
+                {
+                    lbl.Invalidate();
+                }
+            };
+            lbl.Paint += (sender, e) =>
+            {
+                if (!IsDarkMode || sender is not Label l || l.Enabled)
+                {
+                    return;
+                }
+                using (Brush bg = new SolidBrush(l.BackColor))
+                {
+                    e.Graphics.FillRectangle(bg, l.ClientRectangle);
+                }
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    l.Text,
+                    l.Font,
+                    l.ClientRectangle,
+                    DarkMutedText,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+            };
+        }
+
         private static void HookButtonDisabledPainter(Button btn)
         {
             if (HookedButtons.TryGetValue(btn, out _))
@@ -372,6 +415,27 @@ namespace HoI2Editor.Utilities
                     DarkMutedText,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             };
+        }
+
+        private static void AttachChromePainter(Control control, bool dark)
+        {
+            if (!HookedChromeControls.TryGetValue(control, out DarkChromePainter painter))
+            {
+                painter = new DarkChromePainter(control);
+                HookedChromeControls.Add(control, painter);
+                if (control is ListView lv)
+                {
+                    lv.EnabledChanged += (_, _) =>
+                    {
+                        if (IsDarkMode)
+                        {
+                            lv.BackColor = lv.Enabled ? DarkSurfaceBg : DarkButtonDisabledBg;
+                            lv.Invalidate();
+                        }
+                    };
+                }
+            }
+            painter.UpdateTheme(dark);
         }
 
         private static void StyleTabControl(TabControl tc, bool dark)
@@ -504,7 +568,7 @@ namespace HoI2Editor.Utilities
             if (sender is ListView lv && lv.View != View.Details)
             {
                 bool selected = e.Item.Selected;
-                using (Brush bg = new SolidBrush(selected ? DarkSelectionBg : DarkSurfaceBg))
+                using (Brush bg = new SolidBrush(selected ? DarkSelectionBg : (lv.Enabled ? DarkSurfaceBg : DarkButtonDisabledBg)))
                 {
                     e.Graphics.FillRectangle(bg, e.Bounds);
                 }
@@ -513,16 +577,19 @@ namespace HoI2Editor.Utilities
                     e.Item.Text,
                     e.Item.Font,
                     e.Bounds,
-                    DarkText,
+                    lv.Enabled ? DarkText : DarkMutedText,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
             }
         }
 
         private static void OnListViewDrawSubItem(object sender, DrawListViewSubItemEventArgs e)
         {
-            bool selected = e.Item != null && e.Item.Selected;
-            Color bgColor = selected ? DarkSelectionBg : DarkSurfaceBg;
-            Color fgColor = (e.Item != null && e.Item.ForeColor == Color.Red) ? DarkDirtyRed : DarkText;
+            bool enabled = sender is not ListView lv || lv.Enabled;
+            bool selected = enabled && e.Item != null && e.Item.Selected;
+            Color bgColor = selected ? DarkSelectionBg : (enabled ? DarkSurfaceBg : DarkButtonDisabledBg);
+            Color fgColor = !enabled
+                ? DarkMutedText
+                : ((e.Item != null && e.Item.ForeColor == Color.Red) ? DarkDirtyRed : DarkText);
 
             using (Brush bg = new SolidBrush(bgColor))
             {
@@ -648,6 +715,82 @@ namespace HoI2Editor.Utilities
         }
 
         /// <summary>
+        ///     NativeWindow subclass to replace harsh white borders and disabled ListView white backgrounds in Dark Mode.
+        /// </summary>
+        private sealed class DarkChromePainter : NativeWindow
+        {
+            private readonly Control _control;
+            private bool _dark;
+
+            public DarkChromePainter(Control control)
+            {
+                _control = control;
+                if (_control.IsHandleCreated)
+                {
+                    AssignHandle(_control.Handle);
+                }
+                _control.HandleCreated += (_, _) =>
+                {
+                    if (Handle == IntPtr.Zero)
+                    {
+                        AssignHandle(_control.Handle);
+                    }
+                };
+                _control.HandleDestroyed += (_, _) => ReleaseHandle();
+            }
+
+            public void UpdateTheme(bool dark)
+            {
+                _dark = dark;
+                if (_control.IsHandleCreated)
+                {
+                    NativeMethods.RedrawWindow(_control.Handle, IntPtr.Zero, IntPtr.Zero, 0x0401 /* RDW_FRAME | RDW_INVALIDATE */);
+                }
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                const int wmEraseBkgnd = 0x0014;
+                const int wmNcPaint = 0x0085;
+
+                if (_dark && m.Msg == wmEraseBkgnd && _control is ListView lv && !lv.Enabled)
+                {
+                    using Graphics g = Graphics.FromHdc(m.WParam);
+                    using Brush bg = new SolidBrush(DarkButtonDisabledBg);
+                    g.FillRectangle(bg, lv.ClientRectangle);
+                    m.Result = (IntPtr)1;
+                    return;
+                }
+
+                base.WndProc(ref m);
+
+                if (_dark && m.Msg == wmNcPaint)
+                {
+                    IntPtr hdc = NativeMethods.GetWindowDC(_control.Handle);
+                    if (hdc != IntPtr.Zero)
+                    {
+                        try
+                        {
+                            using Graphics g = Graphics.FromHdc(hdc);
+                            using Pen borderPen = new Pen(DarkBorder);
+                            g.DrawRectangle(borderPen, 0, 0, _control.Width - 1, _control.Height - 1);
+                            if (_control.Width > 3 && _control.Height > 3)
+                            {
+                                Color inner = _control.Enabled ? DarkSurfaceBg : DarkButtonDisabledBg;
+                                using Pen innerPen = new Pen(inner);
+                                g.DrawRectangle(innerPen, 1, 1, _control.Width - 3, _control.Height - 3);
+                            }
+                        }
+                        finally
+                        {
+                            NativeMethods.ReleaseDC(_control.Handle, hdc);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         ///     NativeWindow subclass for TabControl to eliminate the white background strip and 3D white border in Dark Mode.
         /// </summary>
         private sealed class DarkTabControlPainter : NativeWindow
@@ -699,11 +842,9 @@ namespace HoI2Editor.Utilities
                     Rectangle display = _tabControl.DisplayRectangle;
                     Rectangle outer = _tabControl.ClientRectangle;
 
-                    // Cover the white 3D border around the TabPage area
                     using Pen borderPen = new Pen(DarkBorder, 2);
                     g.DrawRectangle(borderPen, display.X - 2, display.Y - 2, display.Width + 3, display.Height + 3);
 
-                    // Cover any remaining white strip to the right of the tab headers
                     if (_tabControl.TabCount > 0)
                     {
                         Rectangle lastTab = _tabControl.GetTabRect(_tabControl.TabCount - 1);
@@ -728,6 +869,15 @@ namespace HoI2Editor.Utilities
 
             [DllImport("user32.dll")]
             public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+            [DllImport("user32.dll")]
+            public static extern IntPtr GetWindowDC(IntPtr hWnd);
+
+            [DllImport("user32.dll")]
+            public static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+            [DllImport("user32.dll")]
+            public static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
         }
     }
 }

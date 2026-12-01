@@ -325,6 +325,15 @@ namespace HoI2Editor
             }
 
             /// <summary>
+            ///     Selected language index
+            /// </summary>
+            public int Language
+            {
+                get { return Config.LangIndex; }
+                set { Config.LangIndex = value; }
+            }
+
+            /// <summary>
             ///     マップ読み込みの禁止
             /// </summary>
             public bool ForbidLoadMaps

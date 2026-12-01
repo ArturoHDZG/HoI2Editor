@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -39,11 +39,12 @@ namespace HoI2Editor.Models
         /// </remarks>
         public static int LangIndex
         {
-            private get { return _langIndex; }
+            get { return _langIndex; }
             set
             {
-                _langIndex = value;
-                Log.Info("[Config] Language Index: {0} ({1})", _langIndex, LanguageStrings[(int) _langMode][_langIndex]);
+                string[] langs = LanguageStrings[(int) _langMode];
+                _langIndex = (value >= 0 && value < langs.Length) ? value : 0;
+                Log.Info("[Config] Language Index: {0} ({1})", _langIndex, langs[_langIndex]);
             }
         }
 

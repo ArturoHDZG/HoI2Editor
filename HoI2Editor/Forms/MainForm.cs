@@ -730,7 +730,8 @@ namespace HoI2Editor.Forms
                 languageComboBox.Items.Add(s);
             }
             languageComboBox.EndUpdate();
-            languageComboBox.SelectedIndex = 0;
+            int savedIndex = Config.LangIndex;
+            languageComboBox.SelectedIndex = (savedIndex >= 0 && savedIndex < languageComboBox.Items.Count) ? savedIndex : 0;
         }
 
         /// <summary>
