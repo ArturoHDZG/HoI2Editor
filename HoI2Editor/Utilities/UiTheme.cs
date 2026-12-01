@@ -69,10 +69,39 @@ namespace HoI2Editor.Utilities
 
                 ApplyFontIfLegacy(form);
                 ApplyToChildren(form);
+                form.Load += (_, _) => EnsureItemHeights(form);
             }
             finally
             {
                 form.ResumeLayout(true);
+            }
+        }
+
+        private static void EnsureItemHeights(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is ListBox lb)
+                {
+                    int minHeight = lb.Font.Height + 4;
+                    if (lb.ItemHeight < minHeight)
+                    {
+                        lb.ItemHeight = minHeight;
+                    }
+                }
+                else if (control is ComboBox cb && cb.DrawMode == DrawMode.OwnerDrawFixed)
+                {
+                    int minHeight = cb.Font.Height + 4;
+                    if (cb.ItemHeight < minHeight)
+                    {
+                        cb.ItemHeight = minHeight;
+                    }
+                }
+
+                if (control.HasChildren)
+                {
+                    EnsureItemHeights(control);
+                }
             }
         }
 
@@ -115,11 +144,24 @@ namespace HoI2Editor.Utilities
                 case ComboBox cb:
                     cb.BackColor = dark ? DarkButtonBg : LightSurfaceBg;
                     cb.ForeColor = dark ? DarkText : LightText;
+                    if (cb.DrawMode == DrawMode.OwnerDrawFixed)
+                    {
+                        int minComboHeight = cb.Font.Height + 4;
+                        if (cb.ItemHeight < minComboHeight)
+                        {
+                            cb.ItemHeight = minComboHeight;
+                        }
+                    }
                     break;
 
                 case ListBox lb:
                     lb.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     lb.ForeColor = dark ? DarkText : LightText;
+                    int minListHeight = lb.Font.Height + 4;
+                    if (lb.ItemHeight < minListHeight)
+                    {
+                        lb.ItemHeight = minListHeight;
+                    }
                     break;
 
                 case ListView lv:
