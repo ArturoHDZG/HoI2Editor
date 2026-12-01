@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using HoI2Editor.Forms;
@@ -313,6 +313,15 @@ namespace HoI2Editor
             {
                 get { return Log.Level; }
                 set { Log.Level = value; }
+            }
+
+            /// <summary>
+            ///     Dark Mode theme enabled
+            /// </summary>
+            public bool DarkMode
+            {
+                get { return UiTheme.IsDarkMode; }
+                set { UiTheme.IsDarkMode = value; }
             }
 
             /// <summary>

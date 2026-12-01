@@ -49,6 +49,23 @@ namespace HoI2Editor.Forms
             // マップ読み込みの禁止チェックボックスを初期化する
             mapLoadCheckBox.Checked = Maps.ForbidLoad;
 
+            // Dark Mode toggle
+            CheckBox darkModeCheckBox = new CheckBox
+            {
+                AutoSize = true,
+                Text = "Dark Mode",
+                Location = new System.Drawing.Point(mapLoadCheckBox.Left, mapLoadCheckBox.Bottom + 4),
+                Checked = UiTheme.IsDarkMode,
+                UseVisualStyleBackColor = true
+            };
+            darkModeCheckBox.CheckedChanged += (s, args) =>
+            {
+                UiTheme.IsDarkMode = darkModeCheckBox.Checked;
+                HoI2EditorController.ApplyThemeToAllForms();
+            };
+            optionGroupBox.Controls.Add(darkModeCheckBox);
+            UiTheme.Apply(this);
+
             // 初期状態のゲームフォルダ名を設定する
             if (!string.IsNullOrEmpty(Game.FolderName) && Directory.Exists(Game.FolderName))
             {

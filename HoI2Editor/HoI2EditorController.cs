@@ -435,6 +435,17 @@ namespace HoI2Editor
         }
 
         /// <summary>
+        ///     Applies the active UI theme to all open forms.
+        /// </summary>
+        public static void ApplyThemeToAllForms()
+        {
+            foreach (Form form in Application.OpenForms)
+            {
+                UiTheme.Apply(form);
+            }
+        }
+
+        /// <summary>
         ///     指揮官エディタフォームを起動する
         /// </summary>
         public static void LaunchLeaderEditorForm()

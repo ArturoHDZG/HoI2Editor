@@ -425,7 +425,22 @@ namespace HoI2Editor.Controllers
                 BackColor = Color.Transparent,
                 Tag = new TechLabelInfo { Item = item, Position = position }
             };
-            label.Size = Graphics.FromHwnd(label.Handle).MeasureString(item.ToString(), label.Font).ToSize();
+            float labelFontSize = Math.Max(7.0f, label.Font.Size - 1.0f);
+            label.Font = new Font(label.Font.FontFamily, labelFontSize, label.Font.Style, label.Font.Unit);
+            string displayText = item.ToString();
+            if (displayText.Length > 4 &&
+                (displayText[0] == '%' || displayText[0] == 'ｧ' || displayText[0] == '§') &&
+                displayText[1] >= '0' && displayText[1] <= '9' &&
+                displayText[2] >= '0' && displayText[2] <= '9' &&
+                displayText[3] >= '0' && displayText[3] <= '9')
+            {
+                displayText = displayText.Substring(4);
+            }
+            using (Graphics g = Graphics.FromHwnd(label.Handle))
+            {
+                SizeF measured = g.MeasureString(displayText, label.Font, PointF.Empty, StringFormat.GenericTypographic);
+                label.Size = new Size((int) Math.Ceiling(measured.Width) + 2, (int) Math.Ceiling(measured.Height));
+            }
 
             label.Click += OnItemLabelClick;
             label.MouseClick += OnItemLabelMouseClick;
@@ -436,6 +451,7 @@ namespace HoI2Editor.Controllers
             label.Paint += OnTechLabelPaint;
 
             _pictureBox.Controls.Add(label);
+            label.SendToBack();
         }
 
         /// <summary>
@@ -703,7 +719,7 @@ namespace HoI2Editor.Controllers
             {
                 brush = new SolidBrush(Color.White);
             }
-            e.Graphics.DrawString(s, label.Font, brush, -2, 0);
+            e.Graphics.DrawString(s, label.Font, brush, 0, 0, StringFormat.GenericTypographic);
             brush.Dispose();
         }
 
