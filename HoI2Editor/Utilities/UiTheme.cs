@@ -17,8 +17,9 @@ namespace HoI2Editor.Utilities
 
         private static readonly ConditionalWeakTable<Control, object> HookedForeColorControls = new();
         private static readonly ConditionalWeakTable<Control, object> HookedThemeControls = new();
-        private static readonly ConditionalWeakTable<TabControl, object> HookedTabControls = new();
+        private static readonly ConditionalWeakTable<TabControl, DarkTabControlPainter> HookedTabControls = new();
         private static readonly ConditionalWeakTable<ListView, object> HookedListViews = new();
+        private static readonly ConditionalWeakTable<Button, object> HookedButtons = new();
 
         /// <summary>
         ///     Whether Dark Mode is enabled.
@@ -39,11 +40,13 @@ namespace HoI2Editor.Utilities
         private static readonly Color DarkWindowBg = Color.FromArgb(30, 30, 30);
         private static readonly Color DarkSurfaceBg = Color.FromArgb(24, 24, 24);
         private static readonly Color DarkGroupBg = Color.FromArgb(37, 37, 38);
-        private static readonly Color DarkButtonBg = Color.FromArgb(51, 51, 55);
-        private static readonly Color DarkButtonHover = Color.FromArgb(62, 62, 66);
+        private static readonly Color DarkButtonBg = Color.FromArgb(54, 54, 58);
+        private static readonly Color DarkButtonDisabledBg = Color.FromArgb(40, 40, 43);
+        private static readonly Color DarkButtonHover = Color.FromArgb(68, 68, 74);
         private static readonly Color DarkBorder = Color.FromArgb(67, 67, 70);
-        private static readonly Color DarkText = Color.FromArgb(241, 241, 241);
-        private static readonly Color DarkMutedText = Color.FromArgb(160, 160, 160);
+        private static readonly Color DarkText = Color.FromArgb(238, 238, 238);
+        private static readonly Color DarkMutedText = Color.FromArgb(135, 135, 140);
+        private static readonly Color DarkSelectionBg = Color.FromArgb(38, 79, 120);
         private static readonly Color DarkDirtyRed = Color.FromArgb(255, 110, 110);
 
         private static readonly Color AccentColor = Color.FromArgb(0, 120, 212);
@@ -157,22 +160,23 @@ namespace HoI2Editor.Utilities
                     btn.FlatAppearance.BorderColor = dark ? DarkBorder : LightBorder;
                     btn.FlatAppearance.MouseOverBackColor = dark ? DarkButtonHover : LightButtonHover;
                     btn.FlatAppearance.MouseDownBackColor = AccentColor;
-                    btn.BackColor = dark ? DarkButtonBg : LightButtonBg;
+                    btn.BackColor = dark ? (btn.Enabled ? DarkButtonBg : DarkButtonDisabledBg) : LightButtonBg;
                     btn.ForeColor = dark ? DarkText : LightText;
+                    HookButtonDisabledPainter(btn);
                     break;
 
                 case TextBox tb:
                     tb.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     tb.ForeColor = MapForeColor(tb.ForeColor, dark);
                     HookForeColorInterceptor(tb);
-                    ApplyDarkScrollbars(tb);
+                    ApplyWinTheme(tb, dark ? "DarkMode_Explorer" : "Explorer");
                     break;
 
                 case ComboBox cb:
                     cb.BackColor = dark ? DarkButtonBg : LightSurfaceBg;
                     cb.ForeColor = MapForeColor(cb.ForeColor, dark);
                     HookForeColorInterceptor(cb);
-                    ApplyDarkScrollbars(cb);
+                    ApplyWinTheme(cb, dark ? "DarkMode_CFD" : "Explorer");
                     if (cb.DrawMode == DrawMode.OwnerDrawFixed)
                     {
                         int minComboHeight = cb.Font.Height + 4;
@@ -187,7 +191,7 @@ namespace HoI2Editor.Utilities
                     lb.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     lb.ForeColor = MapForeColor(lb.ForeColor, dark);
                     HookForeColorInterceptor(lb);
-                    ApplyDarkScrollbars(lb);
+                    ApplyWinTheme(lb, dark ? "DarkMode_Explorer" : "Explorer");
                     int minListHeight = lb.Font.Height + 4;
                     if (lb.ItemHeight < minListHeight)
                     {
@@ -198,14 +202,14 @@ namespace HoI2Editor.Utilities
                 case ListView lv:
                     lv.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     lv.ForeColor = dark ? DarkText : LightText;
-                    ApplyDarkScrollbars(lv);
-                    StyleListViewHeaders(lv, dark);
+                    ApplyWinTheme(lv, dark ? "DarkMode_ItemsView" : "Explorer");
+                    StyleListView(lv, dark);
                     break;
 
                 case TreeView tv:
                     tv.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     tv.ForeColor = dark ? DarkText : LightText;
-                    ApplyDarkScrollbars(tv);
+                    ApplyWinTheme(tv, dark ? "DarkMode_Explorer" : "Explorer");
                     break;
 
                 case DataGridView dgv:
@@ -213,6 +217,8 @@ namespace HoI2Editor.Utilities
                     dgv.GridColor = dark ? DarkBorder : LightBorder;
                     dgv.DefaultCellStyle.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     dgv.DefaultCellStyle.ForeColor = dark ? DarkText : LightText;
+                    dgv.DefaultCellStyle.SelectionBackColor = dark ? DarkSelectionBg : SystemColors.Highlight;
+                    dgv.DefaultCellStyle.SelectionForeColor = dark ? DarkText : SystemColors.HighlightText;
                     dgv.EnableHeadersVisualStyles = false;
                     dgv.ColumnHeadersDefaultCellStyle.BackColor = dark ? DarkGroupBg : LightWindowBg;
                     dgv.ColumnHeadersDefaultCellStyle.ForeColor = dark ? DarkText : LightText;
@@ -255,6 +261,7 @@ namespace HoI2Editor.Utilities
                     {
                         child.BackColor = nud.BackColor;
                         child.ForeColor = nud.ForeColor;
+                        ApplyWinTheme(child, dark ? "DarkMode_Explorer" : "Explorer");
                     }
                     break;
 
@@ -262,7 +269,7 @@ namespace HoI2Editor.Utilities
                     rtb.BackColor = dark ? DarkSurfaceBg : LightSurfaceBg;
                     rtb.ForeColor = MapForeColor(rtb.ForeColor, dark);
                     HookForeColorInterceptor(rtb);
-                    ApplyDarkScrollbars(rtb);
+                    ApplyWinTheme(rtb, dark ? "DarkMode_Explorer" : "Explorer");
                     break;
 
                 case StatusStrip ss:
@@ -332,22 +339,53 @@ namespace HoI2Editor.Utilities
             };
         }
 
+        private static void HookButtonDisabledPainter(Button btn)
+        {
+            if (HookedButtons.TryGetValue(btn, out _))
+            {
+                return;
+            }
+            HookedButtons.Add(btn, new object());
+            btn.EnabledChanged += (_, _) =>
+            {
+                if (IsDarkMode)
+                {
+                    btn.BackColor = btn.Enabled ? DarkButtonBg : DarkButtonDisabledBg;
+                    btn.Invalidate();
+                }
+            };
+            btn.Paint += (sender, e) =>
+            {
+                if (!IsDarkMode || sender is not Button b || b.Enabled)
+                {
+                    return;
+                }
+                using (Brush bg = new SolidBrush(DarkButtonDisabledBg))
+                {
+                    e.Graphics.FillRectangle(bg, 1, 1, Math.Max(0, b.Width - 2), Math.Max(0, b.Height - 2));
+                }
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    b.Text,
+                    b.Font,
+                    b.ClientRectangle,
+                    DarkMutedText,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+            };
+        }
+
         private static void StyleTabControl(TabControl tc, bool dark)
         {
-            if (dark)
+            if (!HookedTabControls.TryGetValue(tc, out DarkTabControlPainter painter))
             {
-                tc.DrawMode = TabDrawMode.OwnerDrawFixed;
-                if (!HookedTabControls.TryGetValue(tc, out _))
-                {
-                    HookedTabControls.Add(tc, new object());
-                    tc.DrawItem += OnTabControlDrawItem;
-                }
+                painter = new DarkTabControlPainter(tc);
+                HookedTabControls.Add(tc, painter);
+                tc.DrawItem += OnTabControlDrawItem;
             }
-            else
-            {
-                tc.DrawMode = TabDrawMode.Normal;
-            }
-            tc.Invalidate();
+
+            tc.DrawMode = dark ? TabDrawMode.OwnerDrawFixed : TabDrawMode.Normal;
+            painter.UpdateTheme(dark);
+            tc.Invalidate(true);
         }
 
         private static void OnTabControlDrawItem(object sender, DrawItemEventArgs e)
@@ -370,6 +408,12 @@ namespace HoI2Editor.Utilities
                 e.Graphics.FillRectangle(bgBrush, e.Bounds);
             }
 
+            if (dark)
+            {
+                using Pen borderPen = new Pen(DarkBorder);
+                e.Graphics.DrawRectangle(borderPen, e.Bounds.X, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 1), Math.Max(0, e.Bounds.Height - 1));
+            }
+
             if (selected)
             {
                 using Pen accentPen = new Pen(AccentColor, 2);
@@ -385,7 +429,7 @@ namespace HoI2Editor.Utilities
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
         }
 
-        private static void StyleListViewHeaders(ListView lv, bool dark)
+        private static void StyleListView(ListView lv, bool dark)
         {
             if (dark)
             {
@@ -394,15 +438,38 @@ namespace HoI2Editor.Utilities
                 {
                     HookedListViews.Add(lv, new object());
                     lv.DrawColumnHeader += OnListViewDrawColumnHeader;
-                    lv.DrawItem += (_, e) => e.DrawDefault = true;
-                    lv.DrawSubItem += (_, e) => e.DrawDefault = true;
+                    lv.DrawItem += OnListViewDrawItem;
+                    lv.DrawSubItem += OnListViewDrawSubItem;
                 }
             }
             else
             {
                 lv.OwnerDraw = false;
             }
+
+            ApplyListViewHeaderTheme(lv, dark);
             lv.Invalidate();
+        }
+
+        private static void ApplyListViewHeaderTheme(ListView lv, bool dark)
+        {
+            if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763) || !lv.IsHandleCreated)
+            {
+                return;
+            }
+            try
+            {
+                const int lvmGetHeader = 0x101F;
+                IntPtr headerHandle = NativeMethods.SendMessage(lv.Handle, lvmGetHeader, IntPtr.Zero, IntPtr.Zero);
+                if (headerHandle != IntPtr.Zero)
+                {
+                    NativeMethods.SetWindowTheme(headerHandle, dark ? "DarkMode_ItemsView" : "Explorer", null);
+                }
+            }
+            catch
+            {
+                // Ignore on unsupported systems
+            }
         }
 
         private static void OnListViewDrawColumnHeader(object sender, DrawListViewColumnHeaderEventArgs e)
@@ -432,7 +499,47 @@ namespace HoI2Editor.Utilities
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
-        private static void ApplyDarkScrollbars(Control control)
+        private static void OnListViewDrawItem(object sender, DrawListViewItemEventArgs e)
+        {
+            if (sender is ListView lv && lv.View != View.Details)
+            {
+                bool selected = e.Item.Selected;
+                using (Brush bg = new SolidBrush(selected ? DarkSelectionBg : DarkSurfaceBg))
+                {
+                    e.Graphics.FillRectangle(bg, e.Bounds);
+                }
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    e.Item.Text,
+                    e.Item.Font,
+                    e.Bounds,
+                    DarkText,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            }
+        }
+
+        private static void OnListViewDrawSubItem(object sender, DrawListViewSubItemEventArgs e)
+        {
+            bool selected = e.Item != null && e.Item.Selected;
+            Color bgColor = selected ? DarkSelectionBg : DarkSurfaceBg;
+            Color fgColor = (e.Item != null && e.Item.ForeColor == Color.Red) ? DarkDirtyRed : DarkText;
+
+            using (Brush bg = new SolidBrush(bgColor))
+            {
+                e.Graphics.FillRectangle(bg, e.Bounds);
+            }
+
+            Rectangle textRect = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, Math.Max(1, e.Bounds.Width - 6), e.Bounds.Height);
+            TextRenderer.DrawText(
+                e.Graphics,
+                e.SubItem?.Text ?? string.Empty,
+                e.SubItem?.Font ?? e.Item?.Font ?? Control.DefaultFont,
+                textRect,
+                fgColor,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        }
+
+        private static void ApplyWinTheme(Control control, string themeName)
         {
             if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763))
             {
@@ -443,7 +550,21 @@ namespace HoI2Editor.Utilities
             {
                 try
                 {
-                    NativeMethods.SetWindowTheme(control.Handle, IsDarkMode ? "DarkMode_Explorer" : "Explorer", null);
+                    string currentTheme = themeName;
+                    if (control is ListView)
+                    {
+                        currentTheme = IsDarkMode ? "DarkMode_ItemsView" : "Explorer";
+                        ApplyListViewHeaderTheme((ListView)control, IsDarkMode);
+                    }
+                    else if (control is ComboBox)
+                    {
+                        currentTheme = IsDarkMode ? "DarkMode_CFD" : "Explorer";
+                    }
+                    else
+                    {
+                        currentTheme = IsDarkMode ? "DarkMode_Explorer" : "Explorer";
+                    }
+                    NativeMethods.SetWindowTheme(control.Handle, currentTheme, null);
                 }
                 catch
                 {
@@ -526,6 +647,77 @@ namespace HoI2Editor.Utilities
             }
         }
 
+        /// <summary>
+        ///     NativeWindow subclass for TabControl to eliminate the white background strip and 3D white border in Dark Mode.
+        /// </summary>
+        private sealed class DarkTabControlPainter : NativeWindow
+        {
+            private readonly TabControl _tabControl;
+            private bool _dark;
+
+            public DarkTabControlPainter(TabControl tabControl)
+            {
+                _tabControl = tabControl;
+                if (_tabControl.IsHandleCreated)
+                {
+                    AssignHandle(_tabControl.Handle);
+                }
+                _tabControl.HandleCreated += (_, _) =>
+                {
+                    if (Handle == IntPtr.Zero)
+                    {
+                        AssignHandle(_tabControl.Handle);
+                    }
+                };
+                _tabControl.HandleDestroyed += (_, _) => ReleaseHandle();
+            }
+
+            public void UpdateTheme(bool dark)
+            {
+                _dark = dark;
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                const int wmEraseBkgnd = 0x0014;
+                const int wmPaint = 0x000F;
+
+                if (_dark && m.Msg == wmEraseBkgnd)
+                {
+                    using Graphics g = Graphics.FromHdc(m.WParam);
+                    using Brush bg = new SolidBrush(DarkWindowBg);
+                    g.FillRectangle(bg, _tabControl.ClientRectangle);
+                    m.Result = (IntPtr)1;
+                    return;
+                }
+
+                base.WndProc(ref m);
+
+                if (_dark && m.Msg == wmPaint)
+                {
+                    using Graphics g = Graphics.FromHwnd(_tabControl.Handle);
+                    Rectangle display = _tabControl.DisplayRectangle;
+                    Rectangle outer = _tabControl.ClientRectangle;
+
+                    // Cover the white 3D border around the TabPage area
+                    using Pen borderPen = new Pen(DarkBorder, 2);
+                    g.DrawRectangle(borderPen, display.X - 2, display.Y - 2, display.Width + 3, display.Height + 3);
+
+                    // Cover any remaining white strip to the right of the tab headers
+                    if (_tabControl.TabCount > 0)
+                    {
+                        Rectangle lastTab = _tabControl.GetTabRect(_tabControl.TabCount - 1);
+                        int stripRightX = lastTab.Right + 1;
+                        if (stripRightX < outer.Width)
+                        {
+                            using Brush stripBg = new SolidBrush(DarkWindowBg);
+                            g.FillRectangle(stripBg, stripRightX, 0, outer.Width - stripRightX, display.Y - 2);
+                        }
+                    }
+                }
+            }
+        }
+
         private static class NativeMethods
         {
             [DllImport("dwmapi.dll")]
@@ -533,6 +725,9 @@ namespace HoI2Editor.Utilities
 
             [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
             public static extern int SetWindowTheme(IntPtr hwnd, string pszSubAppName, string pszSubIdList);
+
+            [DllImport("user32.dll")]
+            public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
         }
     }
 }
