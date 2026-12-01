@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -642,9 +642,33 @@ namespace HoI2Editor.Controllers
             {
                 return;
             }
-            Brush brush = new SolidBrush(Color.Black);
-            e.Graphics.DrawString(s, label.Font, brush, 6, 2);
-            brush.Dispose();
+
+            float maxWidth = Math.Max(10f, label.Width - 10f);
+            float maxHeight = Math.Max(10f, label.Height - 4f);
+            float fontSize = Math.Max(6.5f, label.Font.Size - 1.0f);
+            Font drawFont = new Font(label.Font.FontFamily, fontSize, label.Font.Style, label.Font.Unit);
+            try
+            {
+                while (fontSize > 6.0f && e.Graphics.MeasureString(s, drawFont).Width > maxWidth)
+                {
+                    fontSize -= 0.5f;
+                    drawFont.Dispose();
+                    drawFont = new Font(label.Font.FontFamily, fontSize, label.Font.Style, label.Font.Unit);
+                }
+
+                using Brush brush = new SolidBrush(Color.Black);
+                using StringFormat format = new StringFormat(StringFormatFlags.NoWrap)
+                {
+                    Trimming = StringTrimming.EllipsisCharacter,
+                    LineAlignment = StringAlignment.Center
+                };
+                RectangleF rect = new RectangleF(5f, 1f, maxWidth, maxHeight);
+                e.Graphics.DrawString(s, drawFont, brush, rect, format);
+            }
+            finally
+            {
+                drawFont.Dispose();
+            }
         }
 
         /// <summary>
