@@ -25,10 +25,29 @@ jobs:
       - name: Build Release
         run: dotnet build HoI2Editor.sln --configuration Release --no-restore
 
+      - name: Prepare portable package (runs via dotnet.exe)
+        shell: pwsh
+        run: |
+          $outDir = "publish/portable"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          Copy-Item "HoI2Editor/bin/Release/net8.0-windows7.0/HoI2Editor.dll" $outDir
+          Copy-Item "HoI2Editor/bin/Release/net8.0-windows7.0/HoI2Editor.deps.json" $outDir
+          Copy-Item "HoI2Editor/bin/Release/net8.0-windows7.0/HoI2Editor.runtimeconfig.json" $outDir
+          if (Test-Path "HoI2Editor/bin/Release/net8.0-windows7.0/ja") {
+            Copy-Item "HoI2Editor/bin/Release/net8.0-windows7.0/ja" "$outDir/ja" -Recurse
+          }
+          Copy-Item "Run-HoI2Editor.bat" $outDir
+
+      - name: Upload portable package (Smart App Control friendly)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoI2Editor-portable-win-x64
+          path: publish/portable/
+
       - name: Publish single-file executable (win-x64)
         run: dotnet publish HoI2Editor/HoI2Editor.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish/win-x64
 
-      - name: Upload HoI2Editor artifact
+      - name: Upload single-file exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: HoI2Editor-win-x64
