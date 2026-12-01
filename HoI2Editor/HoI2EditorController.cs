@@ -35,16 +35,22 @@ namespace HoI2Editor
         /// </summary>
         public static void InitVersion()
         {
-            FileVersionInfo info = FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location);
-            if (info.FilePrivatePart > 0 && info.FilePrivatePart <= 26)
+            Assembly entry = Assembly.GetEntryAssembly() ?? typeof(HoI2EditorController).Assembly;
+            string fileVersion = entry.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+            if (!string.IsNullOrEmpty(fileVersion) && System.Version.TryParse(fileVersion, out Version v))
             {
-                Version =
-                    $"{Name} Ver {info.FileMajorPart}.{info.FileMinorPart}{info.FileBuildPart}{'`' + info.FilePrivatePart}";
+                if (v.Revision > 0 && v.Revision <= 26)
+                {
+                    Version = $"{Name} Ver {v.Major}.{v.Minor}{v.Build}{(char)('`' + v.Revision)}";
+                }
+                else
+                {
+                    Version = $"{Name} Ver {v.Major}.{v.Minor}.{v.Build}";
+                }
+                return;
             }
-            else
-            {
-                Version = $"{Name} Ver {info.FileMajorPart}.{info.FileMinorPart}{info.FileBuildPart}";
-            }
+
+            Version = $"{Name} Ver 1.0.0";
         }
 
         #endregion
